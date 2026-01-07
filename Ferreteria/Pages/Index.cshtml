@@ -1,0 +1,66 @@
+﻿@page
+@model Ferreteria.Pages.IndexModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+    <section class="hero">
+    <div class="container hero-content">
+        <h1>Todo para construcción, hogar y jardinería</h1>
+        <p>Herramientas, materiales y productos de calidad. Compra online de forma rápida y segura.</p>
+        <a href="#productos" class="cta-button">🛒 Ver productos</a>
+    </div>
+</section>
+    <section class="categories" id="categorias">
+        <div class="container">
+            <h2 class="section-title">Nuestras Categorías</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="filterProducts('herramientas', event)">
+                    <div class="category-icon">🔧</div>
+                    <h3>Herramientas Manuales</h3>
+                    <p>Martillos, destornilladores, llaves y más</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('electricas', event)">
+                    <div class="category-icon">⚡</div>
+                    <h3>Herramientas Eléctricas</h3>
+                    <p>Taladros, sierras, amoladoras</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('construccion', event)">
+                    <div class="category-icon">🏗️</div>
+                    <h3>Construcción</h3>
+                    <p>Cemento, ladrillos, materiales</p>
+                </div>
+                <div class="category-card" onclick="filterProducts('jardineria', event)">
+                    <div class="category-icon">🌱</div>
+                    <h3>Jardinería</h3>
+                    <p>Palas, mangueras, fertilizantes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products" id="productos">
+        <div class="container">
+            <h2 class="section-title">Productos Destacados</h2>
+            <div class="product-filters">
+                <button class="filter-btn active" onclick="filterProducts('todos', event)">Todos</button>
+                <button class="filter-btn" onclick="filterProducts('herramientas', event)">Herramientas</button>
+                <button class="filter-btn" onclick="filterProducts('electricas', event)">Eléctricas</button>
+                <button class="filter-btn" onclick="filterProducts('construccion', event)">Construcción</button>
+                <button class="filter-btn" onclick="filterProducts('jardineria', event)">Jardinería</button>
+            </div>
+            <div class="product-grid" id="productGrid">
+                </div>
+        </div>
+    </section>
+
+@section Scripts {
+    <script>
+        // CRÍTICO: Serializa la lista de productos de C# y la pasa a la variable JavaScript 'products'
+        const products = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Products));
+        
+        // Inicializa la carga de productos al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts();
+        });
+    </script>
+}

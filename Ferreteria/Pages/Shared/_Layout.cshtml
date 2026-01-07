@@ -1,0 +1,136 @@
+﻿@using Ferreteria.Models
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ferretería Liniers</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a asp-page="/Index" class="logo">🔨 FERRETERÍA LINIERS</a>
+            
+            <!-- Mueve este bloque AQUI, fuera del UL -->
+            <div class="search-container">
+                <input type="text" class="search-input" placeholder="Buscar herramientas, materiales, marcas..." id="searchInput">
+                <button class="search-button" onclick="searchProducts()">🔍</button>
+            </div>
+            
+            <ul class="nav-links">
+                <!-- Links opcionales (si los tienes) -->
+            </ul>
+            
+            <!-- Icono del Carrito -->
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒
+                <span class="cart-count">0</span>
+            </div>
+        </nav>
+    </header>
+    
+    
+
+    
+    <main role="main">
+        @RenderBody()
+    </main>
+
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir Ferretería Liniers?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Envío Gratis</h3>
+                    <p>En compras mayores a $50.000</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Garantía Extendida</h3>
+                    <p>Hasta 2 años en productos seleccionados</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💳</div>
+                    <h3>Pago Seguro</h3>
+                    <p>Múltiples métodos de pago</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📞</div>
+                    <h3>Soporte 24/7</h3>
+                    <p>Atención al cliente especializada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ferretería Liniers</h3>
+                    <p>Tu ferretería de confianza online. Calidad y servicio garantizado desde 1995.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="/">Inicio</a>
+                    <a href="#categorias">Categorías</a>
+                    <a href="#productos">Productos</a>
+                    <a href="#contacto">Contacto</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Atención al Cliente</h3>
+                    <a href="#">Preguntas Frecuentes</a>
+                    <a href="#">Términos y Condiciones</a>
+                    <a href="#">Política de Devoluciones</a>
+                    <a href="#">Garantías</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <a href="https://maps.app.goo.gl/rPBt1UUVqpGHkXgs6" target="_blank" rel="noopener noreferrer">📍 Av. Liniers 1846, Tigre, Provincia de Buenos Aires</a>
+                    <p>📞 +54 11 1234-5678</p>
+                    <p>✉️ ferreterialiniers@gmail.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ferretería Liniers. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- CRÍTICO: Añadido el Backdrop. Al ser 'fixed' con alto Z-index, tapará todo. -->
+    <div class="cart-backdrop" id="cartBackdrop" onclick="toggleCart()"></div>
+
+    <!-- ESTRUCTURA DEL MODAL DEL CARRITO Y LA NOTIFICACIÓN -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h2 style="font-size: 1.5rem;">Carrito de Compras</h2>
+            <button class="close-button" onclick="toggleCart()" aria-label="Cerrar carrito">X</button>
+        </div>
+        <div class="cart-items-container" id="cartItems">
+            <!-- Los ítems del carrito se inyectarán aquí por JS -->
+        </div>
+
+        <div class="cart-actions">
+             <button class="empty-cart-button" id="emptyCartBtn" onclick="emptyCart()" style="display:none;">
+                Vaciar Carrito
+            </button>
+            <div class="cart-total" id="cartTotal">
+                Total: $0
+            </div>
+            <button class="checkout-button" id="checkoutBtn" onclick="checkout()" disabled>
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+    <!-- FIN DEL MODAL AÑADIDO -->
+
+    <!-- Carga del JS, debe ir después del HTML del modal -->
+    <script src="@Url.Content("~/js/site.js")" asp-append-version="true"></script>
+
+    <!-- Render optional page-specific scripts section -->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
